@@ -1,0 +1,92 @@
+/* a pinch of shimo's own look: black-and-white ink with one screaming red,
+   red light streaks, slammed type, a little tape damage. Loaded last.
+   Header, announcement bars and ads are left alone on purpose. */
+
+:root {
+  --ink-red: #e3102c;
+  --ink-hot: #ff3b1f;
+}
+
+/* ---------- first screen ---------- */
+/* some tiles become ink panels: pure black and white, or black and red */
+.pile-item.ink-bw video, .pile-item.ink-bw img,
+.pile-item.ink-red video, .pile-item.ink-red img { filter: grayscale(1) contrast(1.8) brightness(.95); }
+.pile-item.ink-red::after, .pile-item.cut-red::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: var(--ink-red); mix-blend-mode: multiply;
+}
+.pile-item.ink-red::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; opacity: .5;
+  background: radial-gradient(circle, rgba(0,0,0,.8) 1px, transparent 1.6px) 0 0 / 5px 5px;
+}
+/* a hard cut to a red frame during glitches */
+.pile-item.cut-red video, .pile-item.cut-red img { filter: grayscale(1) contrast(2.4); }
+
+/* slammed type block: six looks, picked at random (sv0..sv5); --k scales it */
+.f-slam { --k: 1; display: flex; flex-direction: column; align-items: flex-start; line-height: .86; }
+.f-slam b { font: 400 calc(64px * var(--k))/.9 Impact, "Arial Black", sans-serif; letter-spacing: -1px; padding: 0 6px; }
+.f-slam b:nth-child(2) { font-size: calc(84px * var(--k)); }
+.f-slam b:nth-child(3) { font-size: calc(34px * var(--k)); }
+/* white / red / black */
+.sv0 b { background: #fff; color: #000; }
+.sv0 b:nth-child(2) { background: var(--ink-red); color: #fff; }
+.sv0 b:nth-child(3) { background: #000; color: #fff; }
+/* everything red */
+.sv1 b { background: var(--ink-red); color: #000; }
+.sv1 b:nth-child(2) { color: #fff; }
+/* outline only, no blocks */
+.sv2 b { color: transparent; -webkit-text-stroke: 2px #fff; background: none; }
+.sv2 b:nth-child(2) { -webkit-text-stroke: 0; color: var(--ink-red); text-shadow: 6px 6px 0 #000; }
+.sv2 b:nth-child(3) { -webkit-text-stroke: 0; color: #fff; background: #000; }
+/* inverted: black ink on a white sheet with a red shadow */
+.sv3 { background: #fff; padding: 10px 12px 12px; box-shadow: calc(12px * var(--k)) calc(12px * var(--k)) 0 var(--ink-red); }
+.sv3 b { color: #000; }
+.sv3 b:nth-child(2) { color: var(--ink-red); }
+/* vertical, like a manga caption */
+.sv4 { flex-direction: row-reverse; align-items: flex-start; gap: 4px; }
+.sv4 b { writing-mode: vertical-rl; margin-left: 0 !important; background: #000; color: #fff; padding: 6px 0; }
+.sv4 b:nth-child(2) { background: var(--ink-red); color: #fff; }
+.sv4 b:nth-child(3) { background: #fff; color: #000; }
+/* red ink with a tape-damage split */
+.sv5 b { color: #fff; background: none; text-shadow: 4px 0 0 var(--ink-red), -4px 0 0 rgba(0,0,0,.9); }
+.sv5 b:nth-child(2) { background: #000; color: var(--ink-red); text-shadow: 3px 0 0 #fff; }
+
+/* one red sound effect */
+.f-sfx {
+  font: 900 74px/1 "Arial Black", Impact, sans-serif; color: var(--ink-red); letter-spacing: -0.08em;
+  -webkit-text-stroke: 2px #000; paint-order: stroke fill; text-shadow: 5px 5px 0 #000;
+}
+
+/* tape damage over the first screen only */
+.pile::after {
+  content: ""; position: absolute; inset: 0; z-index: 18; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px);
+}
+.pile.tear .pile-items { animation: tear .35s steps(3) 1; }
+@keyframes tear {
+  0%, 100% { transform: none; }
+  33% { transform: translateX(-8px); clip-path: inset(0 0 52% 0); }
+  66% { transform: translateX(6px); }
+}
+
+/* ---------- product cards: hovering turns the clip into an ink frame ---------- */
+.card-media::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: var(--ink-red); mix-blend-mode: multiply; opacity: 0; transition: opacity .12s steps(2);
+}
+.card:hover .card-media video { filter: grayscale(1) contrast(1.8); }
+.card:nth-child(odd):hover .card-media::after { opacity: 1; }
+
+/* ---------- screenshots strip: a few frames in ink ---------- */
+.strip-track figure:nth-child(6n+3) img { filter: grayscale(1) contrast(1.9); }
+.strip-track figure:nth-child(9n+5)::after {
+  content: ""; position: absolute; inset: 0; background: var(--ink-red); mix-blend-mode: multiply; pointer-events: none;
+}
+.strip-track figure:nth-child(9n+5) img { filter: grayscale(1) contrast(1.9); }
+
+@media (max-width: 760px) {
+  .f-sfx { font-size: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pile.tear .pile-items { animation: none; }
+}

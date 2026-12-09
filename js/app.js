@@ -159,11 +159,72 @@
       box.appendChild(el);
     });
 
+    inkPile(box, narrow);
+
     box.addEventListener("click", e => {
       const it = e.target.closest(".pile-item");
       if (it) openQuick(it.dataset.id);
     });
     pileYou();
+  }
+
+  // shimo's own look on the first screen: ink panels, red streaks, slammed type, tape damage
+  function inkPile(box, narrow) {
+    const tiles = $$(".pile-item:not(.k-window)", box).sort(() => Math.random() - .5);
+    tiles.slice(0, 2).forEach(el => el.classList.add("ink-red"));
+    tiles.slice(2, 4).forEach(el => el.classList.add("ink-bw"));
+
+    const word = (cls, html, x, y) => {
+      const el = document.createElement("div");
+      el.className = "pile-word " + cls;
+      el.innerHTML = html;
+      Object.assign(el.style, { left: x + "%", top: y + "%" });
+      box.appendChild(el);
+    };
+    // slammed type block: different words, look, size and place on every visit
+    const SLAM = [
+      ["I MOVE", "PICTURES", "and that's it"], ["I MOVE", "PICTURES", "and that's it"],
+      ["NOT A", "STORE", "never was"], ["2.6 SEC", "OF IT", "that's all you get"],
+      ["MOTION", "ONLY", "no refunds"],
+    ];
+    const lines = pick(SLAM);
+    const slam = document.createElement("div");
+    slam.className = `pile-word f-slam sv${Math.floor(rnd(0, 6))}`;
+    slam.innerHTML = lines.map(t => `<b style="margin-left:${Math.round(rnd(0, 46))}px">${esc(t)}</b>`).join("");
+    slam.style.setProperty("--k", rnd(narrow ? .55 : .7, narrow ? .85 : 1.35).toFixed(2));
+    box.appendChild(slam);
+    // "not a store" sometimes glitches into admitting the truth
+    if (lines[1] === "STORE" && !reduced) {
+      const parts = $$("b", slam);
+      const truth = ["OK IT'S", "A STORE", ""];
+      const flip = () => {
+        slam.classList.add("glitch-shift");
+        parts.forEach((el, k) => { el.textContent = truth[k]; el.hidden = !truth[k]; });
+        setTimeout(() => {
+          parts.forEach((el, k) => { el.textContent = lines[k]; el.hidden = false; });
+          slam.classList.remove("glitch-shift");
+        }, rnd(500, 1100));
+        setTimeout(flip, rnd(6000, 15000));
+      };
+      setTimeout(flip, rnd(3000, 7000));
+    }
+    // place it after it has a size, so it stays inside the first screen
+    const sw = slam.offsetWidth, sh = slam.offsetHeight;
+    const bw = box.clientWidth || innerWidth, bh = box.clientHeight || innerHeight;
+    Object.assign(slam.style, {
+      left: rnd(0, Math.max(1, bw - sw)) / bw * 100 + "%",
+      top: rnd(0, Math.max(1, bh - sh - 30)) / bh * 100 + "%",
+    });
+    word("f-sfx", pick(["ドドド", "ゴゴゴ", "ザッ"]), rnd(4, 70), rnd(10, 80));
+
+    const pileEl = box.parentElement;
+    if (reduced) return;
+    const damage = () => {
+      pileEl.classList.add("tear");
+      setTimeout(() => pileEl.classList.remove("tear"), 400);
+      setTimeout(damage, rnd(12000, 28000));
+    };
+    setTimeout(damage, rnd(3000, 6000));
   }
 
   // small "we know who you are" line in the corner of the first screen
@@ -602,6 +663,13 @@
       if (el) {
         el.classList.add("glitch-shift", "glitch");
         setTimeout(() => el.classList.remove("glitch-shift", "glitch"), 240);
+      }
+      // now and then a pile tile hard-cuts to a red ink frame
+      const tiles = $$(".pile-item:not(.k-window)");
+      if (tiles.length && Math.random() < .35) {
+        const t = pick(tiles);
+        t.classList.add("cut-red");
+        setTimeout(() => t.classList.remove("cut-red"), rnd(120, 260));
       }
       setTimeout(loop, rnd(2200, 6000));
     };
