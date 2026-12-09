@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shimo™ — official st0re | motion · animation · edit</title>
+<meta name="description" content="shimo — motion &amp; animation. Everything must go.">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ff3d8b'/%3E%3Ctext x='3' y='13' font-size='13' font-family='monospace' fill='%23fff'%3Es%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;800&family=Inter:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/trash.css">
+<link rel="stylesheet" href="css/weird.css">
+</head>
+<body>
+
+<!-- boot screen -->
+<div id="boot" aria-hidden="true">
+  <img class="boot-bg" id="boot-bg" alt="">
+  <div class="boot-spin"><i></i><i></i><i></i></div>
+  <div class="boot-line" id="boot-line">…</div>
+</div>
+
+<!-- announcement bars (one of them is a leftover) -->
+<div class="announce">
+  <div class="announce-track" id="announce-track"></div>
+</div>
+<div class="announce announce-2">
+  <div class="announce-track" id="announce-track-2"></div>
+</div>
+
+<header class="site-header" id="site-header">
+  <div class="wrap header-row">
+    <button class="burger" aria-label="menu">☰</button>
+    <a class="logo" href="#top">shimo<sup>™</sup><span class="logo-sticker">official st0re</span></a>
+    <nav class="nav">
+      <a href="#shop">Shop all</a>
+      <a href="#lookbook">screenshots</a>
+      <a href="#reviews">ppl</a>
+      <a href="#about">?</a>
+      <a href="#" class="nav-broken" data-toast="404">[object Object]</a>
+      <a href="#" class="nav-dup">Shop all</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="search-btn" aria-label="search">⌕</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- first screen: a pile of things with no explanation -->
+  <section class="pile fx-block" id="pile">
+    <div class="pile-items" id="pile-items"></div>
+    <div class="pile-you" id="pile-you"></div>
+    <div class="hero-sticker-2">NEW!!</div>
+    <div class="broken-img pile-broken">🖼 banner_final_v3(1).png</div>
+    <div class="counter" title="visitors">visitors: <span id="hit-counter">000000</span></div>
+    <a class="pile-down" href="#shop">↓</a>
+  </section>
+
+  <!-- rotating slogans, none of which explain anything -->
+  <div class="slogans" id="slogans" aria-live="off"></div>
+
+  <!-- leftover template features row -->
+  <table class="trust" role="presentation">
+    <tr>
+      <td><span class="broken-img">🖼</span> FREE SHIPPING</td>
+      <td><span class="broken-img">🖼</span> SECURE PAYMENT</td>
+      <td><span class="broken-img">🖼</span> 24/7 SUPPORT</td>
+      <td class="tpl">{{ feature_4_title }}</td>
+    </tr>
+  </table>
+
+  <!-- product grid -->
+  <section class="wrap section" id="shop">
+    <div class="section-head fx-block">
+      <h2 class="h-impact">Client Projects&lt;3 <span class="muted">(<span id="product-count">0</span> items)</span></h2>
+      <div class="sort">Sort by: <select id="sort-select" aria-label="sort">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price, low to high</option>
+        <option value="price-desc">Price, high to low</option>
+        <option value="chaos">Chaos</option>
+      </select></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="load-more fx-block"><button class="btn btn-ghost" id="load-more">Load more</button></div>
+  </section>
+
+  <!-- lookbook strip -->
+  <section class="section lookbook fx-block" id="lookbook">
+    <div class="wrap"><h2 class="h-times">screenshots <span class="muted">(i forgot from what)</span></h2></div>
+    <div class="strip"><div class="strip-track" id="strip-track"></div></div>
+    <div class="strip strip-rev"><div class="strip-track" id="strip-track-2"></div></div>
+  </section>
+
+  <!-- about / visitor block -->
+  <section class="wrap section about" id="about">
+    <div class="about-card fx-block">
+      <h2 class="h-comic">?</h2>
+      <p>hi. this is shimo. i move pictures. these are the ones i'm allowed to show</p>
+      <p class="lorem">Lorem ipsum dolor sit amet, consectetur adipiscing elit. {{ shop.description | escape }}</p>
+      <ul class="raw-list">
+        <li>motion design</li>
+        <li>animation</li>
+        <li>edit</li>
+        <li>undefined</li>
+      </ul>
+    </div>
+    <div class="visitor fx-block" id="visitor">
+      <div class="visitor-head">YOUR SESSION</div>
+      <dl id="visitor-list"></dl>
+    </div>
+  </section>
+
+  <!-- reviews (end of page) -->
+  <section class="wrap section" id="reviews">
+    <div class="section-head fx-block"><h2 class="h-arial">ppl said things :( <span class="muted">★★★★★ 4.9 (3)</span></h2></div>
+    <div class="reviews" id="review-list"></div>
+  </section>
+</main>
+
+<!-- overlays -->
+<div id="ads"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<div id="quickview" class="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <div class="qv-winbar"><span id="qv-wintitle"></span><i><b>_</b><b>□</b><button data-close aria-label="close">×</button></i></div>
+    <button class="modal-x" data-close aria-label="close">×</button>
+    <div class="qv-marquee"><span>!!! LIMITED OFFER !!! only today !!! 限定 !!! LIMITED OFFER !!! only today !!! 限定 !!!</span></div>
+    <div class="qv-media" id="qv-media"></div>
+    <div class="qv-info">
+      <div class="qv-vendor" id="qv-vendor"></div>
+      <h3 id="qv-title"></h3>
+      <div class="qv-price" id="qv-price"></div>
+      <div class="qv-stock" id="qv-stock"></div>
+      <div class="qv-thumbs" id="qv-thumbs"></div>
+      <a class="qv-buy" id="qv-add" target="_blank" rel="noopener">ADD TO CART ▶</a>
+      <a class="btn-raw qv-raw" id="qv-add-raw" target="_blank" rel="noopener">or add to cart</a>
+      <table class="qv-table" id="qv-table"></table>
+      <div class="qv-also-head">Customers who bought this also bought:</div>
+      <div class="qv-also" id="qv-also"></div>
+    </div>
+    <div class="qv-status"><span id="qv-status">Done</span><span>🔒? Internet zone</span></div>
+  </div>
+</div>
+
+<script src="data/clips.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

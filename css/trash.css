@@ -1,0 +1,135 @@
+/* trash layer: things a real half-abandoned store accumulates over the years.
+   Loaded after style.css and overrides it on purpose. */
+
+body {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 9px),
+    var(--bg);
+}
+
+/* second, older announcement bar */
+.announce-2 {
+  background: #2b2bff; color: #ff0; height: 20px; line-height: 20px;
+  font: 700 11px/20px "Comic Sans MS", "Comic Neue", cursive; letter-spacing: 0;
+}
+.announce-2 .announce-track { animation-duration: 22s; animation-direction: reverse; }
+
+/* nav leftovers */
+.nav-dup { color: #6aa0ff !important; font-family: "Times New Roman", serif; font-size: 16px; text-decoration: underline !important; }
+.nav a:nth-child(3) { font-weight: 700; color: #fff; }
+.logo-sticker { left: 64%; }
+
+/* hero junk */
+.btn-raw { color: #6aa0ff; font-family: "Times New Roman", serif; font-size: 16px; align-self: center; }
+.hero-sticker-2 {
+  position: absolute; right: 21%; top: 34%; z-index: 2;
+  font: 900 28px/1 Impact, "Arial Black", sans-serif; color: #ff0; letter-spacing: 1px;
+  -webkit-text-stroke: 1px #f00; transform: rotate(-17deg); text-shadow: 3px 3px 0 #f00;
+  animation: blink-hard 0.9s steps(1) infinite;
+}
+@keyframes blink-hard { 50% { opacity: 0; } }
+.broken-img {
+  display: inline-block; font: 11px Arial, sans-serif; color: #999;
+  border: 1px solid #777; border-style: inset; padding: 2px 4px; background: #ddd;
+}
+.hero-broken { position: absolute; left: 46%; top: 9%; z-index: 2; width: 180px; height: 70px; overflow: hidden; color: #555; }
+.counter {
+  position: absolute; right: 12px; bottom: 10px; z-index: 2;
+  font: 11px Arial, sans-serif; color: #ccc; background: #000; padding: 2px 4px; border: 1px solid #444;
+}
+.counter span { font: 700 13px "Courier New", monospace; color: #0f0; background: #031; padding: 0 3px; letter-spacing: 2px; }
+
+/* the features row is now an un-styled table */
+table.trust {
+  display: table; width: auto; margin: 18px 0 0 7%; border: 1px solid #666; border-collapse: separate; border-spacing: 2px;
+  font: 12px Arial, sans-serif; text-align: left;
+}
+table.trust td { border: 1px solid #555; padding: 6px 10px; color: #bbb; }
+table.trust td:nth-child(2) { padding-top: 12px; }
+.tpl { color: #9fb6ff !important; font-family: "Courier New", monospace; }
+
+/* headings that never agreed on a font */
+.h-impact { font: 400 40px/1 Impact, "Arial Black", sans-serif; text-transform: uppercase; letter-spacing: 0; }
+.h-impact .muted { font: 13px Arial, sans-serif; }
+.h-times { font: 700 34px "Times New Roman", serif; font-style: italic; margin-left: 40px; }
+.h-comic { font: 700 22px "Comic Sans MS", "Comic Neue", cursive; color: #ff7bd5; }
+.h-arial { font: 700 21px Arial, sans-serif; text-decoration: underline; }
+
+/* product grid irregularities */
+.grid { grid-auto-flow: dense; }
+.card.m-big { grid-column: span 2; grid-row: span 2; }
+.card.m-big .card-title { font: 900 28px/1 Arial, sans-serif; -webkit-line-clamp: 3; }
+.card.m-tall { grid-row: span 2; }
+.card.m-tall .card-media { aspect-ratio: 9 / 13; }
+.card.m-stretched .card-media { aspect-ratio: 4 / 3; }
+.card.m-stretched .card-media video { object-fit: fill; }
+.card.m-fried .card-media video { filter: contrast(1.9) saturate(2.6) brightness(1.1) hue-rotate(-12deg); }
+.card.m-tiny { width: 62%; justify-self: end; }
+.card.m-spill .card-title { white-space: nowrap; overflow: visible; display: block; width: max-content; font-size: 18px; color: #fff; }
+.card.off-1 .card-vendor { text-align: right; }
+
+/* spam rows between products */
+.spam-row {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; overflow: hidden;
+  padding: 8px 12px; font: 700 18px Arial, sans-serif; position: relative; min-height: 54px;
+}
+.spam-row video { height: 60px; width: auto; aspect-ratio: 16/9; object-fit: cover; border: 2px solid #000; }
+.spam-row a { margin-left: auto; background: #000; color: #fff; padding: 6px 12px; text-decoration: none; font-size: 13px; animation: blink 0.8s steps(2) infinite; }
+.spam-tag { position: absolute; top: 1px; right: 4px; font: 9px Arial, sans-serif; opacity: .6; }
+.spam-lime { background: #7cff00; color: #000; }
+.spam-pink { background: linear-gradient(90deg, #ff2fa0, #ff9ad5); color: #fff; text-shadow: 1px 1px 0 #000; }
+.spam-blue { background: #0645ad; color: #fff; font-family: Tahoma, sans-serif; }
+.spam-yellow { background: #fff200; color: #c00; font-family: Impact, sans-serif; font-weight: 400; letter-spacing: .5px; }
+.spam-red { background: #d00; color: #fff; }
+.spam-gray { background: #ccc; color: #666; font: 12px "Courier New", monospace; justify-content: center; border: 2px dashed #888; }
+.spam-v1 { width: 78%; justify-self: center; }
+.spam-v2 { margin: 0 -20px; }
+
+/* lookbook: second strip going the other way, a bit broken */
+.strip-rev { margin-top: 4px; }
+.strip-rev .strip-track { animation-direction: reverse; animation-duration: 90s; }
+.strip-rev img { height: 110px; filter: grayscale(1) contrast(1.4); }
+.strip-rev img:nth-child(4n) { filter: none; height: 140px; }
+
+/* about block */
+.about { grid-template-columns: 1fr 1.1fr; }
+.about-card { border: 3px double #777; border-radius: 0; }
+.raw-list { font-family: "Times New Roman", serif; color: #ddd; }
+.raw-list li:last-child { color: #f66; }
+.visitor { transform: translateY(18px); background: #000; border: 1px solid #0f0; color: #0f0; }
+.visitor dt { color: #0a0; }
+
+/* reviews: inconsistent boxes */
+.reviews { grid-template-columns: repeat(3, 1fr); }
+.review:nth-child(4) { background: #fff; color: #111; border-radius: 0; font-family: "Times New Roman", serif; }
+.review:nth-child(5) { font-family: "Comic Sans MS", "Comic Neue", cursive; }
+.review:nth-child(7) { grid-column: span 2; font-size: 22px; font-weight: 800; }
+.review:nth-child(8) { margin-left: 30px; margin-right: -30px; }
+.review:nth-child(9) p { font-family: "Courier New", monospace; color: #9fb6ff; }
+#reviews { padding-bottom: 120px; }
+
+/* leftover dev outlines */
+.debug { outline: 1px dashed #f0f; outline-offset: 2px; }
+.debug::after { content: "div.debug"; position: absolute; font: 9px monospace; color: #f0f; background: #000; transform: translateY(-14px); }
+
+@media (max-width: 960px) {
+  .card.m-big { grid-column: span 2; grid-row: auto; }
+  .card.m-tall { grid-row: auto; }
+  .hero-sticker-2 { right: 8%; top: 40%; font-size: 20px; }
+  .hero-broken { left: auto; right: 16px; top: 120px; width: 120px; height: 50px; }
+  table.trust { margin: 14px 16px 0; }
+  .h-impact { font-size: 30px; }
+  .review:nth-child(7) { grid-column: auto; }
+  .review:nth-child(8) { margin: 0; }
+  .spam-row { font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .card.m-big { grid-column: auto; }
+  .card.m-tiny { width: 80%; }
+  .card.m-spill .card-title { white-space: normal; width: auto; }
+  .spam-row video { display: none; }
+  .spam-v2 { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-sticker-2, .spam-row a { animation: none !important; }
+}
