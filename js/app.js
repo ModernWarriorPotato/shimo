@@ -121,10 +121,17 @@
     // sizes as a share of the screen width; a couple of big ones, the rest small
     const sizes = narrow ? [.86, .6, .5, .44, .38, .3] : [.5, .34, .28, .22, .2, .16, .14, .11];
     const kinds = ["video", "still", "window", "video", "still", "video", "caption", "still"];
+    // each tile gets its own cell of a coarse grid (in random order), so the pile
+    // stays messy but still covers the whole screen instead of clumping in one spot
+    const cols = narrow ? 2 : 4, rows = Math.ceil(sizes.length / cols);
+    const cells = sizes.map((_, i) => i).sort(() => Math.random() - .5);
+    const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
     sizes.forEach((s, i) => {
       const p = pool[i % pool.length];
       const w = s * W, h = w * 9 / 16;
-      const x = rnd(-0.04 * W, W - w * 0.92), y = rnd(0, Math.max(10, H - h - 40));
+      const cx = (cells[i] % cols + rnd(.15, .85)) / cols * W;
+      const cy = (Math.floor(cells[i] / cols) + rnd(.15, .85)) / rows * H;
+      const x = clamp(cx - w / 2, -0.04 * W, W - w * 0.92), y = clamp(cy - h / 2, 0, Math.max(10, H - h - 40));
       const el = document.createElement("div");
       el.className = `pile-item k-${kinds[i % kinds.length]}`;
       Object.assign(el.style, { left: (x / W * 100) + "%", top: (y / H * 100) + "%", width: (s * 100) + "%", zIndex: String(1 + Math.floor(rnd(0, 9))) });
@@ -170,10 +177,6 @@
 
   // shimo's own look on the first screen: ink panels, red streaks, slammed type, tape damage
   function inkPile(box, narrow) {
-    const tiles = $$(".pile-item:not(.k-window)", box).sort(() => Math.random() - .5);
-    tiles.slice(0, 2).forEach(el => el.classList.add("ink-red"));
-    tiles.slice(2, 4).forEach(el => el.classList.add("ink-bw"));
-
     const word = (cls, html, x, y) => {
       const el = document.createElement("div");
       el.className = "pile-word " + cls;
@@ -663,13 +666,6 @@
       if (el) {
         el.classList.add("glitch-shift", "glitch");
         setTimeout(() => el.classList.remove("glitch-shift", "glitch"), 240);
-      }
-      // now and then a pile tile hard-cuts to a red ink frame
-      const tiles = $$(".pile-item:not(.k-window)");
-      if (tiles.length && Math.random() < .35) {
-        const t = pick(tiles);
-        t.classList.add("cut-red");
-        setTimeout(() => t.classList.remove("cut-red"), rnd(120, 260));
       }
       setTimeout(loop, rnd(2200, 6000));
     };

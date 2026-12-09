@@ -8,20 +8,6 @@
 }
 
 /* ---------- first screen ---------- */
-/* some tiles become ink panels: pure black and white, or black and red */
-.pile-item.ink-bw video, .pile-item.ink-bw img,
-.pile-item.ink-red video, .pile-item.ink-red img { filter: grayscale(1) contrast(1.8) brightness(.95); }
-.pile-item.ink-red::after, .pile-item.cut-red::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
-  background: var(--ink-red); mix-blend-mode: multiply;
-}
-.pile-item.ink-red::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; opacity: .5;
-  background: radial-gradient(circle, rgba(0,0,0,.8) 1px, transparent 1.6px) 0 0 / 5px 5px;
-}
-/* a hard cut to a red frame during glitches */
-.pile-item.cut-red video, .pile-item.cut-red img { filter: grayscale(1) contrast(2.4); }
-
 /* slammed type block: six looks, picked at random (sv0..sv5); --k scales it */
 .f-slam { --k: 1; display: flex; flex-direction: column; align-items: flex-start; line-height: .86; }
 .f-slam b { font: 400 calc(64px * var(--k))/.9 Impact, "Arial Black", sans-serif; letter-spacing: -1px; padding: 0 6px; }
@@ -68,14 +54,6 @@
   33% { transform: translateX(-8px); clip-path: inset(0 0 52% 0); }
   66% { transform: translateX(6px); }
 }
-
-/* ---------- product cards: hovering turns the clip into an ink frame ---------- */
-.card-media::after {
-  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: var(--ink-red); mix-blend-mode: multiply; opacity: 0; transition: opacity .12s steps(2);
-}
-.card:hover .card-media video { filter: grayscale(1) contrast(1.8); }
-.card:nth-child(odd):hover .card-media::after { opacity: 1; }
 
 /* ---------- screenshots strip: a few frames in ink ---------- */
 .strip-track figure:nth-child(6n+3) img { filter: grayscale(1) contrast(1.9); }
